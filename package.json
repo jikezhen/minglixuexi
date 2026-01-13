@@ -1,0 +1,70 @@
+{
+  "name": "minglixuexi",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "lint": "next lint",
+    "postinstall": "prisma generate",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio",
+    "db:reset": "prisma migrate reset",
+    "db:setup": "./prisma/migrate-and-seed.sh",
+    "vercel-build": "prisma generate && next build",
+    "deploy": "vercel --prod",
+    "deploy:preview": "vercel",
+    "docker:build": "docker build -t minglixuexi:latest .",
+    "docker:run": "docker run -p 3000:3000 minglixuexi:latest",
+    "cf:deploy": "npm run build && wrangler pages deploy .next --project-name=minglixuexi-com",
+    "cf:db:create": "wrangler d1 create minglixuexi-db",
+    "cf:db:migrate": "wrangler d1 migrations apply minglixuexi-db --remote",
+    "cf:db:migrate:local": "wrangler d1 migrations apply minglixuexi-db --local",
+    "cf:db:seed": "wrangler d1 execute minglixuexi-db --remote --file=./prisma/seed.sql",
+    "cf:db:seed:local": "wrangler d1 execute minglixuexi-db --local --file=./prisma/seed.sql"
+  },
+  "prisma": {
+    "seed": "ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.71.2",
+    "@auth/prisma-adapter": "^2.11.1",
+    "@prisma/adapter-d1": "^7.2.0",
+    "@prisma/client": "^5.22.0",
+    "@stripe/stripe-js": "^8.6.1",
+    "@types/stripe": "^8.0.416",
+    "bcryptjs": "^3.0.3",
+    "clsx": "^2.1.0",
+    "critters": "^0.0.23",
+    "lucide-react": "^0.562.0",
+    "next": "^15.1.0",
+    "next-auth": "^5.0.0-beta.30",
+    "next-themes": "^0.4.0",
+    "prisma": "^5.22.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "stripe": "^20.1.2",
+    "tailwind-merge": "^2.5.0",
+    "zhipuai": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.0",
+    "eslint": "^8.55.0",
+    "eslint-config-next": "^15.1.0",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

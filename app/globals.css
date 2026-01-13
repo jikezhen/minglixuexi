@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-gray-200 dark:border-dark-700;
+  }
+
+  body {
+    @apply bg-white dark:bg-dark-950 text-gray-900 dark:text-gray-100;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* 优化阅读体验 */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+  }
+
+  /* 链接样式 */
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  /* 图片优化 */
+  img {
+    @apply max-w-full h-auto;
+  }
+}
+
+@layer components {
+  /* 容器 */
+  .container-custom {
+    @apply mx-auto px-4 sm:px-6 lg:px-8;
+    max-width: 1400px;
+  }
+
+  /* 按钮样式 */
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-semibold px-6 py-3 rounded-lg transition-all duration-200 shadow-soft hover:shadow-medium;
+  }
+
+  .btn-secondary {
+    @apply bg-white dark:bg-dark-800 hover:bg-gray-50 dark:hover:bg-dark-700 text-gray-900 dark:text-gray-100 font-semibold px-6 py-3 rounded-lg border border-gray-200 dark:border-dark-700 transition-all duration-200;
+  }
+
+  .btn-accent {
+    @apply bg-accent-600 hover:bg-accent-700 text-white font-semibold px-6 py-3 rounded-lg transition-all duration-200 shadow-soft hover:shadow-medium;
+  }
+
+  /* 卡片样式 */
+  .card {
+    @apply bg-white dark:bg-dark-800 rounded-xl shadow-soft hover:shadow-medium transition-all duration-200 border border-gray-100 dark:border-dark-700;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-1 hover:shadow-strong;
+  }
+
+  /* 文本渐变 */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent;
+  }
+
+  /* 章节样式 */
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  /* 工具卡片网格 */
+  .tools-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6;
+  }
+
+  /* 文章网格 */
+  .articles-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8;
+  }
+
+  /* 导航链接 */
+  .nav-link {
+    @apply text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-500 transition-colors duration-200 font-medium;
+  }
+
+  .nav-link-active {
+    @apply text-primary-600 dark:text-primary-500;
+  }
+
+  /* 面包屑 */
+  .breadcrumb {
+    @apply flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400;
+  }
+
+  .breadcrumb-item {
+    @apply hover:text-primary-600 dark:hover:text-primary-500 transition-colors;
+  }
+
+  .breadcrumb-separator {
+    @apply text-gray-400;
+  }
+
+  /* 分页 */
+  .pagination {
+    @apply flex items-center justify-center space-x-2;
+  }
+
+  .pagination-link {
+    @apply px-4 py-2 rounded-lg border border-gray-200 dark:border-dark-700 hover:bg-gray-50 dark:hover:bg-dark-700 transition-colors;
+  }
+
+  .pagination-link-active {
+    @apply bg-primary-600 text-white border-primary-600;
+  }
+
+  /* 标签 */
+  .tag {
+    @apply inline-block px-3 py-1 rounded-full text-sm font-medium bg-primary-50 dark:bg-primary-900/20 text-primary-700 dark:text-primary-400;
+  }
+
+  /* 徽章 */
+  .badge {
+    @apply inline-block px-2 py-0.5 rounded text-xs font-semibold bg-accent-100 dark:bg-accent-900/30 text-accent-700 dark:text-accent-400;
+  }
+
+  /* 输入框 */
+  .input {
+    @apply w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-dark-600 bg-white dark:bg-dark-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all;
+  }
+
+  /* 文本区域 */
+  .textarea {
+    @apply w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-dark-600 bg-white dark:bg-dark-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all resize-none;
+  }
+
+  /* 加载动画 */
+  .loading {
+    @apply animate-pulse bg-gray-200 dark:bg-dark-700;
+  }
+
+  /* 移动端优化 */
+  @media (max-width: 768px) {
+    .section {
+      @apply py-12;
+    }
+  }
+}
+
+/* 性能优化：减少CLS */
+img, video, iframe {
+  @apply w-full h-full object-cover;
+}
+
+/* 打印样式 */
+@media print {
+  .no-print {
+    @apply hidden;
+  }
+
+  body {
+    @apply text-black bg-white;
+  }
+}

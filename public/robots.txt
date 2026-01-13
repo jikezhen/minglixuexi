@@ -1,0 +1,222 @@
+# ==========================================
+# 哥飞2025 robots.txt 配置
+# 网址: https://minglixuexi.com
+# ==========================================
+
+# ========== 全局配置 ==========
+User-agent: *
+Allow: /
+
+# 禁止爬取的路径（安全与隐私）
+Disallow: /api/
+Disallow: /_next/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /private/
+Disallow: /auth/
+Disallow: /payment/
+Disallow: /*.json$
+Disallow: /_next/image
+Disallow: /sw.js
+
+# 哥飞铁律：爬取延迟（防止服务器过载，TTFB < 150ms）
+Crawl-delay: 1
+
+# 请求超时（秒）
+Request-rate: 1/1
+
+# ========== 站点地图 ==========
+# 主站点地图（包含所有页面）
+Sitemap: https://minglixuexi.com/sitemap.xml
+
+# 分语言站点地图（SEO优化）
+Sitemap: https://minglixuexi.com/sitemap-zh-tw.xml
+Sitemap: https://minglixuexi.com/sitemap-zh-cn.xml
+Sitemap: https://minglixuexi.com/sitemap-en.xml
+
+# 图片站点地图（可选，提升图片SEO）
+Sitemap: https://minglixuexi.com/sitemap-images.xml
+
+# ========== Googlebot特别配置 ==========
+# 哥飞推荐：给Googlebot更高优先级
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /private/
+Disallow: /auth/
+Disallow: /payment/
+Crawl-delay: 0
+
+# Googlebot-Image（图片爬取）
+User-agent: Googlebot-Image
+Allow: /images/
+Allow: *.jpg
+Allow: *.jpeg
+Allow: *.png
+Allow: *.gif
+Allow: *.webp
+Allow: *.avif
+Allow: *.svg
+Disallow: /api/
+
+# Googlebot-News（如果有新闻内容）
+# User-agent: Googlebot-News
+# Allow: /news/
+# Disallow: /api/
+
+# ========== Bingbot特别配置 ==========
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /private/
+Crawl-delay: 1
+
+# ========== 其他主流爬虫 ==========
+# 百度爬虫（中国大陆）
+User-agent: Baiduspider
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /private/
+Crawl-delay: 1
+
+# 360搜索爬虫
+User-agent: 360Spider
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /private/
+Crawl-delay: 1
+
+# 搜狗爬虫
+User-agent: Sogou web spider
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /private/
+Crawl-delay: 1
+
+# Yandex爬虫（俄罗斯）
+User-agent: YandexBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /private/
+Crawl-delay: 1
+
+# DuckDuckGo爬虫
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /private/
+Crawl-delay: 1
+
+# ========== 禁止的爬虫（SEO垃圾）==========
+# Ahrefs SEO工具（影响TTFB）
+User-agent: AhrefsBot
+Disallow: /
+
+# SEMrush SEO工具
+User-agent: SemrushBot
+Disallow: /
+
+# MJ12bot爬虫
+User-agent: MJ12bot
+Disallow: /
+
+# Majestic SEO爬虫
+User-agent: MJ12bot
+Disallow: /
+
+# SEO工具有害爬虫
+User-agent: DotBot
+Disallow: /
+
+# ========== 社交媒体爬虫（允许）==========
+# Facebook爬虫
+User-agent: facebookexternalhit
+Allow: /
+
+# Twitter爬虫
+User-agent: Twitterbot
+Allow: /
+
+# LinkedIn爬虫
+User-agent: LinkedInBot
+Allow: /
+
+# Pinterest爬虫
+User-agent: Pinterest
+Allow: /
+
+# ========== 允许的特定资源 ==========
+# 允许所有图片被索引（SEO优化）
+Allow: /images/
+Allow: *.jpg
+Allow: *.jpeg
+Allow: *.png
+Allow: *.gif
+Allow: *.webp
+Allow: *.avif
+Allow: *.svg
+Allow: *.ico
+
+# 允许CSS和JS（渲染需要）
+Allow: *.css
+Allow: *.js
+
+# ========== 特殊指令 ==========
+
+# 禁止索引特定文件类型
+Disallow: /*.txt$
+Disallow: /*.log$
+Disallow: /*.env$
+Disallow: /*.json$
+
+# 禁止索引搜索结果页（避免重复内容）
+Disallow: /search?*
+Disallow: /*?sort=*
+Disallow: /*?filter=*
+
+# 禁止索引分页页码过高的页面
+Disallow: /*?page=10
+
+# ========== 哥飞2025 robots.txt 优化建议 ==========
+
+# 1. **定期测试**：
+#    - 使用Google Search Console的robots.txt测试工具
+#    - 确保没有意外禁止重要页面
+#    - 验证语法正确性
+
+# 2. **更新频率**：
+#    - 添加新页面类型时，立即更新robots.txt
+#    - 每季度检查一次是否需要调整
+#    - 重大改版后，全面审查
+
+# 3. **性能优化**：
+#    - Crawl-delay设置合理（避免1秒以上，影响爬取频率）
+#    - 对主流爬虫（Google、Bing）给予更高优先级
+#    - 禁止有害SEO爬虫（Ahrefs、SEMrush等）
+
+# 4. **Sitemap提交**：
+#    - 在Google Search Console提交所有Sitemap
+#    - 在Bing Webmaster Tools提交所有Sitemap
+#    - 每周更新Sitemap（如果内容更新频繁）
+
+# 5. **监控爬取状态**：
+#    - 使用Google Search Console监控爬取错误
+#    - 使用Bing Webmaster Tools监控爬取统计
+#    - 使用服务器日志分析爬虫访问频率
+
+# ========== 哥飞金句 ==========
+# "robots.txt是SEO的门面，写对了谷歌天天来，写错了谷歌再也不来。"

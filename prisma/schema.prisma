@@ -1,0 +1,327 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// 用戶相關模型
+// ============================================
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  passwordHash  String?   // 支持社交登录（無密碼用戶）
+  emailVerified DateTime? // 信箱驗證時間（NextAuth v5 需要）
+  image         String?   // 用戶頭像（社交登錄）
+  role          String    @default("USER") // UserRole: USER, ADMIN
+  langPreference String   @default("zh-TW") // 語言偏好: 'zh-TW' | 'zh-CN'
+  isActive      Boolean   @default(true) // 帳號是否啟用
+  lastLoginAt   DateTime? // 最後登入時間
+  deletedAt     DateTime? // 軟刪除時間戳
+
+  // 關聯關係
+  profile           Profile?
+  orders            Order[]
+  calculationRecords CalculationRecord[]
+  tickets           Ticket[]
+  accounts          Account[]
+  sessions          Session[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+  @@index([email])
+  @@index([role])
+  @@index([deletedAt])
+}
+
+// UserRole 枚举值：USER, ADMIN（SQLite 不支持 enum，使用 String）
+
+model Profile {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+
+  // 個人基本資料
+  birthDate     DateTime? // 出生日期（用於八字計算）
+  birthTime     String?   // 出生時間（時:分）
+  birthLocation String?   // 出生地點
+  gender        String?   // 性別
+
+  // 命理相關欄位
+  zodiac        String?   // 生肖（鼠、牛、虎等）
+  constellation String?   // 星座（白羊座、金牛座等）
+  baziData      String?   // 八字數據（天干地支，存储为 JSON 字符串）
+
+  // 聯絡資訊
+  phone         String?   // 電話號碼
+  address       String?   // 地址
+
+  // 偏好設定
+  notificationsEnabled Boolean @default(true) // 是否啟用通知
+
+  // 關聯關係
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("profiles")
+  @@index([userId])
+  @@index([birthDate])
+}
+
+// ============================================
+// 訂單相關模型
+// ============================================
+
+model Order {
+  id              String      @id @default(cuid())
+  userId          String
+  orderNumber     String      @unique // 訂單編號（如：ORD-20250112-00001）
+
+  // 付款資訊
+  amount          Float       // 金額（SQLite 不支持 Decimal，使用 Float）
+  currency        String      @default("TWD") // 幣別：TWD 或 USD
+  status          String      @default("PENDING") // OrderStatus: PENDING, PAID, PROCESSING, COMPLETED, REFUNDED, CANCELLED, EXPIRED
+
+  // 產品資訊
+  productType     String      // 產品類型（ProductType: BAZI_BASIC, BAZI_FUTURE, DETAILED_YUNSHI, JIEMENG, QIMING, TAISUI, ZHONGER, FENGSHUI, COMBO_PACKAGE）
+  productDetails  String?     // 產品詳細資訊（JSON格式，存储为字符串）
+
+  // 支付相關
+  paymentMethod   String?     // 支付方式（信用卡、LINE Pay等）
+  paymentId       String?     // 第三方支付平台交易ID
+  paidAt          DateTime?   // 付款時間
+
+  // AI計算相關
+  calculationId   String?     // 關聯的算命記錄ID
+  aiProcessingStatus String?  @default("PENDING") // AI處理狀態：PENDING, PROCESSING, COMPLETED, FAILED
+
+  // 退款相關
+  refundedAt      DateTime?   // 退款時間
+  refundReason    String?     // 退款原因
+  refundId        String?     // 退款交易ID
+
+  // 備註
+  notes           String?     // 訂單備註
+
+  deletedAt       DateTime?   // 軟刪除時間戳
+
+  // 關聯關係
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tickets Ticket[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("orders")
+  @@index([userId])
+  @@index([orderNumber])
+  @@index([status])
+  @@index([productType])
+  @@index([createdAt])
+  @@index([paymentId])
+}
+
+// OrderStatus 枚举值：PENDING, PAID, PROCESSING, COMPLETED, REFUNDED, CANCELLED, EXPIRED（SQLite 不支持 enum，使用 String）
+// ProductType 枚举值：BAZI_BASIC, BAZI_FUTURE, DETAILED_YUNSHI, JIEMENG, QIMING, TAISUI, ZHONGER, FENGSHUI, COMBO_PACKAGE（SQLite 不支持 enum，使用 String）
+
+// ============================================
+// 算命記錄模型
+// ============================================
+
+model CalculationRecord {
+  id        String             @id @default(cuid())
+  userId    String
+
+  // 算命類型和資料
+  type      String             // 算命類型（CalculationType: BAZI, JIEMENG, QIMING, TAISUI, YUNSHI, ZHONGER, FENGSHUI, XIANGSHU）
+  inputData String             // 輸入資料（JSON格式，如出生日期、姓名等，存储为字符串）
+  result    String?            // 計算結果（JSON格式，儲存完整的AI回應，存储为字符串）
+
+  // 付費狀態
+  isPaid    Boolean  @default(false) // 是否為付費算命
+  orderId   String?             // 關聯的訂單ID（如果是付費的）
+
+  // AI處理資訊
+  aiModel   String?             // 使用的AI模型版本
+  aiTokens  Int?                // 消耗的token數量
+  processingTime Int?           // 處理時間（毫秒）
+
+  // 備註與標籤
+  title     String?             // 記錄標題（用戶自定義）
+  tags      String?             // 標籤（逗號分隔）
+
+  deletedAt DateTime?           // 軟刪除時間戳
+
+  // 關聯關係
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("calculation_records")
+  @@index([userId])
+  @@index([type])
+  @@index([isPaid])
+  @@index([createdAt])
+  @@index([orderId])
+}
+
+// CalculationType 枚举值：BAZI, JIEMENG, QIMING, TAISUI, YUNSHI, ZHONGER, FENGSHUI, XIANGSHU（SQLite 不支持 enum，使用 String）
+
+// ============================================
+// 工單系統模型
+// ============================================
+
+model Ticket {
+  id          String      @id @default(cuid())
+  userId      String
+  orderId     String?     // 關聯的訂單ID（可選）
+
+  // 工單內容
+  title       String      // 工單標題
+  content     String      // 工單內容（SQLite 自动处理长文本）
+  category    String      @default("OTHER") // 工單類別（TicketCategory: PAYMENT, CALCULATION, TECHNICAL, REFUND, ACCOUNT, OTHER）
+  priority    String      @default("NORMAL") // 優先級（TicketPriority: LOW, NORMAL, HIGH, URGENT）
+
+  // 狀態管理
+  status      String      @default("OPEN") // TicketStatus: OPEN, PROCESSING, RESOLVED, CLOSED, REOPENED
+
+  // 管理員回覆
+  adminReply  String?     // 管理員回覆內容（SQLite 自动处理长文本）
+  adminId     String?     // 處理工單的管理員ID
+  repliedAt   DateTime?   // 回覆時間
+
+  // 時間戳
+  resolvedAt  DateTime?   // 解決時間
+  closedAt    DateTime?   // 關閉時間
+
+  deletedAt   DateTime?   // 軟刪除時間戳
+
+  // 關聯關係
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  order Order? @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("tickets")
+  @@index([userId])
+  @@index([orderId])
+  @@index([status])
+  @@index([category])
+  @@index([createdAt])
+  @@index([adminId])
+}
+
+// TicketStatus 枚举值：OPEN, PROCESSING, RESOLVED, CLOSED, REOPENED（SQLite 不支持 enum，使用 String）
+// TicketCategory 枚举值：PAYMENT, CALCULATION, TECHNICAL, REFUND, ACCOUNT, OTHER（SQLite 不支持 enum，使用 String）
+// TicketPriority 枚举值：LOW, NORMAL, HIGH, URGENT（SQLite 不支持 enum，使用 String）
+
+// ============================================
+// 系統設定模型（預留）
+// ============================================
+
+model SystemConfig {
+  id        String   @id @default(cuid())
+  key       String   @unique // 設定鍵
+  value     String   // 設定值（JSON格式，存储为字符串）
+  category  String?  // 設定分類
+  description String? // 設定描述
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("system_configs")
+  @@index([category])
+}
+
+// ============================================
+// API使用記錄模型（預留，用於追蹤AI調用）
+// ============================================
+
+model ApiUsageLog {
+  id          String   @id @default(cuid())
+  userId      String?  // 用戶ID（可選，匿名請求為空）
+
+  endpoint    String   // API端點
+  method      String   // HTTP方法
+  statusCode  Int      // HTTP狀態碼
+
+  // AI調用相關
+  aiProvider  String?  // AI提供商（OpenAI, Anthropic等）
+  aiModel     String?  // AI模型名稱
+  tokensUsed  Int?     // 使用的token數量
+  cost        Float?   // 成本（USD，SQLite 不支持 Decimal，使用 Float）
+
+  // 請求資訊
+  requestData String?  // 請求資料（JSON格式，存储为字符串）
+  responseData String? // 回應資料（JSON格式，存储为字符串）
+  error       String?  // 錯誤訊息
+
+  ipAddress   String?  // IP地址
+  userAgent   String?  // User Agent
+
+  createdAt DateTime @default(now())
+
+  @@map("api_usage_logs")
+  @@index([userId])
+  @@index([endpoint])
+  @@index([createdAt])
+  @@index([aiProvider])
+}
+
+// ============================================
+// NextAuth v5 認證模型
+// ============================================
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? // SQLite 自动处理长文本
+  access_token      String? // SQLite 自动处理长文本
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? // SQLite 自动处理长文本
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}

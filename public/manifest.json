@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json.schemastore.org/web-manifest-combined.json",
+  "name": "命理學習 - 專業八字算命、星座運勢、風水布局、AI解夢起名",
+  "short_name": "命理學習",
+  "description": "提供免費AI八字排盤、每日星座生肖運勢、周公解夢、寶寶起名建議、黃歷擇吉、風水知識，是台灣香港最受歡迎的命理學習平台。立即算命，解鎖未來運勢！",
+  "start_url": "/?lang=zh-TW",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#ffffff",
+  "theme_color": "#f19c1c",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshot-mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "label": "命理學習手機截圖"
+    },
+    {
+      "src": "/screenshot-desktop.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "label": "命理學習桌面截圖"
+    }
+  ],
+  "categories": ["lifestyle", "education", "entertainment"],
+  "lang": "zh-TW",
+  "dir": "ltr",
+  "scope": "/",
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "八字排盤",
+      "short_name": "八字排盤",
+      "description": "免費AI八字排盤，即時計算八字命盤",
+      "url": "/bazi?lang=zh-TW",
+      "icons": [
+        {
+          "src": "/shortcut-bazi.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "每日運勢",
+      "short_name": "每日運勢",
+      "description": "查看今日星座生肖運勢",
+      "url": "/daily?lang=zh-TW",
+      "icons": [
+        {
+          "src": "/shortcut-daily.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "周公解夢",
+      "short_name": "解夢",
+      "description": "AI智能解夢，探索夢境含義",
+      "url": "/jiemeng?lang=zh-TW",
+      "icons": [
+        {
+          "src": "/shortcut-jiemeng.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "風水布局",
+      "short_name": "風水",
+      "description": "家居風水布局建議",
+      "url": "/fengshui?lang=zh-TW",
+      "icons": [
+        {
+          "src": "/shortcut-fengshui.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "protocol_handlers": [],
+  "file_handlers": [],
+  "share_target": {
+    "action": "/share?lang=zh-TW",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "image",
+          "accept": ["image/png", "image/jpeg", "image/webp"]
+        }
+      ]
+    }
+  },
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "offline_enabled": true,
+  "features": [
+    "offline-support",
+    "push-notifications",
+    "dark-mode"
+  ],
+  "chromeos_overrides": {},
+  "web_manifest_switches": {}
+}

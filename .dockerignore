@@ -1,0 +1,49 @@
+# ============================================
+# Docker 構建忽略文件（減少上下文大小）
+# ============================================
+
+# 依賴目錄（Docker 會重新安裝）
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Next.js 構建輸出（Docker 會重新構建）
+.next/
+out/
+build/
+dist/
+
+# 測試和覆蓋率
+coverage/
+.nyc_output/
+
+# 開發文件
+.env.local
+.env.development
+.env.test
+*.log
+
+# Git
+.git/
+.gitignore
+.github/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 文檔
+README.md
+CHANGELOG.md
+LICENSE
+*.md
+
+# 其他
+.DS_Store
+*.tmp
+*.temp

@@ -1,0 +1,20 @@
+# Cloudflare D1 数据库配置
+# 项目名称：minglixuexi-com
+
+name = "minglixuexi-com"
+compatibility_date = "2024-01-01"
+pages_build_output_dir = ".next"
+
+# D1 数据库绑定
+# 注意：数据库 ID 会在运行 `wrangler d1 create minglixuexi-db` 后生成
+# 需要将下面的 database_id 替换为实际的数据库 ID
+[[d1_databases]]
+binding = "DB"
+database_name = "minglixuexi-db"
+database_id = "8265ae7b-7684-4743-979e-45bfb5ef4cfd"
+
+# 本地开发配置
+[dev]
+port = 8788
+local_protocol = "http"
+
